@@ -16,10 +16,16 @@ def index(request):
             incorrects = Incorrect.objects.filter(correct=correct)
 
         else:
-            if 'x' not in word and 'h' not in word:
-                message = "Soz tarkibida x yoki h mavjud emas!"
+            incorrects = Incorrect.objects.filter(word=word)
+            if incorrects.exists():
+                incorrect = incorrects.first()
+                correct = incorrect.correct
+                incorrects = correct.incorrect_set.all()
             else:
-                message = "Ro'yxatda mavjud emas!"
+                if 'x' not in word and 'h' not in word:
+                    message = "Soz tarkibida x yoki h mavjud emas!"
+                else:
+                    message = "Ro'yxatda mavjud emas!"
 
     context = {
         'correct': correct,
